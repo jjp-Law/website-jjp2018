@@ -18,6 +18,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+        // Configure brand color tokens and Thai typography for Tailwind CSS
         tailwind.config = {
             theme: {
                 extend: {
@@ -37,10 +38,11 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
+        /* Base typography and smooth card hover transitions */
         body {
             font-family: 'Sarabun', sans-serif;
             color: #1E293B;
@@ -1098,7 +1100,7 @@
                     ติดต่อสำนักงาน & ขอใบเสนอราคาองค์กร
                 </h2>
                 <p class="text-slate-600 mt-3 text-base">
-                    ยินดีให้คำปรึกษาด้านการบริหารจัดการหนี้สิน งานเร่งรัดหนี้สินภาคสนาม และงานดำเนินคดีความทั่วราชอาณาจักร
+                    ยินดีให้คำปรึกษาด้านการบริหารจัดการหนี้สิน งานเร่งรัดหนี้สินภาคสนาม งานดำเนินคดีความ สมัครงาน และรับเรื่องร้องเรียน
                 </p>
             </div>
 
@@ -1178,46 +1180,75 @@
                     <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-sm">
                         <h3 class="font-heading text-2xl font-bold text-slate-900 mb-2">ส่งข้อความติดต่อ / ขอใบเสนอราคา</h3>
                         <p class="text-sm text-slate-600 mb-6">
-                            กรอกรายละเอียดองค์กรและบริการที่สนใจ ระบบจะจัดส่งข้อมูลไปยังอีเมลสำนักงาน <strong class="text-jjp-dark">jjp@jjp2018.com</strong> และทีมผู้บริหารจะติดต่อกลับโดยเร็วที่สุด
+                            กรอกรายละเอียดและแนบไฟล์เอกสาร PDF (ถ้ามี) ระบบจะจัดส่งข้อมูลไปยังอีเมลสำนักงาน <strong class="text-jjp-dark">jjp@jjp2018.com</strong> โดยอัตโนมัติ
                         </p>
 
-                        <form id="contact-form" class="space-y-5">
+                        <form id="contact-form" class="space-y-5" enctype="multipart/form-data">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
                                     <label for="contact-name" class="block font-heading text-xs font-semibold text-slate-700 mb-1.5">ชื่อ - นามสกุล ผู้ติดต่อ *</label>
-                                    <input type="text" id="contact-name" required placeholder="ระบุชื่อ-นามสกุล" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
+                                    <input type="text" id="contact-name" name="ชื่อผู้ติดต่อ" required placeholder="ระบุชื่อ-นามสกุล" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
                                 </div>
                                 <div>
                                     <label for="company-name" class="block font-heading text-xs font-semibold text-slate-700 mb-1.5">ชื่อบริษัท / องค์กร *</label>
-                                    <input type="text" id="company-name" required placeholder="ระบุชื่อบริษัทหรือหน่วยงาน" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
+                                    <input type="text" id="company-name" name="บริษัท_องค์กร" required placeholder="ระบุชื่อบริษัทหรือหน่วยงาน (หรือระบุ 'บุคคลทั่วไป')" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
                                     <label for="contact-phone" class="block font-heading text-xs font-semibold text-slate-700 mb-1.5">เบอร์โทรศัพท์ติดต่อกลับ *</label>
-                                    <input type="tel" id="contact-phone" required placeholder="08X-XXX-XXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
+                                    <input type="tel" id="contact-phone" name="เบอร์โทรศัพท์" required placeholder="08X-XXX-XXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
                                 </div>
                                 <div>
                                     <label for="contact-email" class="block font-heading text-xs font-semibold text-slate-700 mb-1.5">อีเมลติดต่อ *</label>
-                                    <input type="email" id="contact-email" required placeholder="name@company.co.th" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
+                                    <input type="email" id="contact-email" name="อีเมลติดต่อกลับ" required placeholder="name@company.co.th" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
                                 </div>
                             </div>
 
                             <div>
                                 <label for="service-type" class="block font-heading text-xs font-semibold text-slate-700 mb-1.5">บริการที่ต้องการติดต่อ *</label>
-                                <select id="service-type" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
+                                <select id="service-type" name="บริการที่สนใจ" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20">
                                     <option value="บริการติดตามเร่งรัดหนี้สินทางโทรศัพท์ (Tele-Collection)">บริการติดตามเร่งรัดหนี้สินทางโทรศัพท์ (Tele-Collection)</option>
                                     <option value="บริการลงพื้นที่ภาคสนามและติดตามรถยนต์ (Field Checker)">บริการลงพื้นที่ภาคสนามและติดตามรถยนต์ (Field Checker)</option>
                                     <option value="บริการงานฟ้องคดีความและบังคับคดีครบวงจร">บริการงานฟ้องคดีความและบังคับคดีครบวงจร</option>
                                     <option value="บริการสืบทรัพย์ ยึดทรัพย์ อายัด และตัดหนี้สูญ">บริการสืบทรัพย์ ยึดทรัพย์ อายัด และตัดหนี้สูญ</option>
                                     <option value="ขอใบเสนอราคาเหมาบริการครบวงจรสำหรับองค์กร">ขอใบเสนอราคาเหมาบริการครบวงจรสำหรับองค์กร</option>
+                                    <option value="สมัครงาน">สมัครงาน</option>
+                                    <option value="ร้องเรียน">ร้องเรียน</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label for="contact-detail" class="block font-heading text-xs font-semibold text-slate-700 mb-1.5">รายละเอียดเพิ่มเติม / ช่วงเวลาที่สะดวกให้ติดต่อกลับ</label>
-                                <textarea id="contact-detail" rows="4" placeholder="ระบุรายละเอียดประเภทพอร์ตสินเชื่อ จำนวนบัญชี หรือข้อซักถามเพิ่มเติม..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20"></textarea>
+                                <textarea id="contact-detail" name="รายละเอียดเพิ่มเติม" rows="4" placeholder="ระบุรายละเอียดประเภทพอร์ตสินเชื่อ ตำแหน่งที่สมัคร รายละเอียดข้อร้องเรียน หรือช่วงเวลาที่สะดวกให้ติดต่อกลับ..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-jjp-dark focus:ring-2 focus:ring-jjp-dark/20"></textarea>
+                            </div>
+
+                            <!-- PDF Attachment Field -->
+                            <div>
+                                <label for="contact-pdf" class="block font-heading text-xs font-semibold text-slate-700 mb-1.5">
+                                    แนบไฟล์เอกสาร PDF (เรซูเม่สมัครงาน / เอกสารประกอบ / หนังสือร้องเรียน — ไม่เกิน 5 MB)
+                                </label>
+                                <div class="border border-dashed border-slate-300 rounded-xl p-4 bg-slate-50/70 hover:bg-jjp-pale/40 transition">
+                                    <input type="file" id="contact-pdf" name="attachment" accept=".pdf,application/pdf" class="block w-full text-xs text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-heading file:font-semibold file:bg-jjp-dark file:text-white hover:file:bg-jjp-darker cursor-pointer">
+                                    <p class="text-[11px] text-slate-500 mt-1.5">
+                                        <i class="fa-solid fa-file-pdf text-red-600 mr-1"></i> รองรับเฉพาะไฟล์นามสกุล <strong>.PDF</strong> ขนาดสูงสุดไม่เกิน <strong>5 MB</strong>
+                                    </p>
+
+                                    <!-- Selected PDF Preview & Clear Button -->
+                                    <div id="pdf-file-info" class="hidden mt-3 flex items-center justify-between bg-white border border-emerald-200 rounded-xl px-3.5 py-2.5 text-xs">
+                                        <div class="flex items-center space-x-2.5 min-w-0">
+                                            <i class="fa-solid fa-file-pdf text-red-600 text-base shrink-0"></i>
+                                            <div class="truncate">
+                                                <span id="pdf-file-name" class="font-heading font-semibold text-slate-800 block truncate"></span>
+                                                <span id="pdf-file-size" class="text-[11px] text-slate-500"></span>
+                                            </div>
+                                        </div>
+                                        <button type="button" id="clear-pdf-btn" class="ml-3 px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-heading font-semibold text-[11px] shrink-0 transition">
+                                            <i class="fa-solid fa-xmark mr-1"></i> ลบไฟล์
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- PDPA Consent Checkbox -->
@@ -1230,15 +1261,20 @@
                                 </label>
                             </div>
 
-                            <!-- Inline Error Message Box (No alert()) -->
+                            <!-- Inline Error Message Box with Mailto Fallback (No alert()) -->
                             <div id="form-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-xs leading-relaxed">
                                 <div class="flex items-start space-x-2.5">
                                     <i class="fa-solid fa-circle-exclamation text-red-500 text-base mt-0.5 shrink-0"></i>
-                                    <div>
-                                        <p class="font-heading font-bold text-red-800">ไม่สามารถส่งข้อมูลทางระบบอัตโนมัติได้ในขณะนี้</p>
-                                        <p class="mt-1">
+                                    <div class="space-y-2 flex-1">
+                                        <p id="form-error-title" class="font-heading font-bold text-red-800">ไม่สามารถส่งข้อมูลทางระบบอัตโนมัติได้ในขณะนี้</p>
+                                        <p id="form-error-detail">
                                             กรุณาลองใหม่อีกครั้ง หรือติดต่อฝ่ายบริหารงานลูกค้าโดยตรงได้ที่โทร <a href="tel:021136240" class="font-bold underline">02-113-6240</a>, <a href="tel:0899788922" class="font-bold underline">089-978-8922</a> หรืออีเมล <a href="mailto:jjp@jjp2018.com" class="font-bold underline">jjp@jjp2018.com</a>
                                         </p>
+                                        <div>
+                                            <a id="mailto-fallback-btn" href="mailto:jjp@jjp2018.com" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-red-300 hover:bg-red-100 text-red-800 font-heading font-semibold text-[11px] transition">
+                                                <i class="fa-solid fa-envelope mr-1.5"></i> เปิดอีเมลเพื่อส่งข้อความถึง jjp@jjp2018.com โดยตรง
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1374,7 +1410,7 @@
         </div>
     </div>
 
-    <!-- Interactive Scripts (Enclosed properly inside <script> before </body>) -->
+    <!-- All JavaScript is strictly enclosed inside this <script> block -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             try {
@@ -1382,10 +1418,10 @@
                     lucide.createIcons();
                 }
             } catch (err) {
-                // Fallback gracefully if icon library is unavailable
+                // Safely ignore icon library issues
             }
 
-            // 1. Dynamic Year
+            // 1. Dynamic Copyright Year
             const yearEl = document.getElementById('current-year');
             if (yearEl) {
                 yearEl.textContent = String(new Date().getFullYear());
@@ -1433,14 +1469,122 @@
                 });
             });
 
-            // 4. Interactive Corporate Inquiry Form (Formsubmit.co AJAX API -> jjp@jjp2018.com)
+            // 4. Interactive Corporate Inquiry Form (FormData + Formsubmit.co AJAX API + PDF Validation + Mailto Fallback)
             const contactForm = document.getElementById('contact-form');
             const submitContactBtn = document.getElementById('submit-contact-btn');
             const formErrorBox = document.getElementById('form-error-box');
+            const formErrorTitle = document.getElementById('form-error-title');
+            const formErrorDetail = document.getElementById('form-error-detail');
+            const mailtoFallbackBtn = document.getElementById('mailto-fallback-btn');
             const formFeedback = document.getElementById('form-feedback');
             const formRefCode = document.getElementById('form-ref-code');
             const formFeedbackText = document.getElementById('form-feedback-text');
             const resetFormBtn = document.getElementById('reset-form-btn');
+
+            const pdfInput = document.getElementById('contact-pdf');
+            const pdfFileInfo = document.getElementById('pdf-file-info');
+            const pdfFileName = document.getElementById('pdf-file-name');
+            const pdfFileSize = document.getElementById('pdf-file-size');
+            const clearPdfBtn = document.getElementById('clear-pdf-btn');
+
+            const MAX_PDF_BYTES = 5 * 1024 * 1024; // 5 MB limit
+
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return `${bytes} B`;
+                if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+                return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+            }
+
+            function showFormError(title, detailMessage) {
+                if (formErrorTitle) {
+                    formErrorTitle.textContent = title;
+                }
+                if (formErrorDetail && detailMessage) {
+                    formErrorDetail.innerHTML = detailMessage;
+                }
+                if (formErrorBox) {
+                    formErrorBox.classList.remove('hidden');
+                }
+            }
+
+            function hideFormError() {
+                if (formErrorBox) {
+                    formErrorBox.classList.add('hidden');
+                }
+            }
+
+            function clearSelectedPdf() {
+                if (pdfInput) {
+                    pdfInput.value = '';
+                }
+                if (pdfFileInfo) {
+                    pdfFileInfo.classList.add('hidden');
+                }
+                if (pdfFileName) {
+                    pdfFileName.textContent = '';
+                }
+                if (pdfFileSize) {
+                    pdfFileSize.textContent = '';
+                }
+            }
+
+            function validatePdfFile(file) {
+                if (!file) {
+                    return { valid: true, file: null };
+                }
+                const lowerName = (file.name || '').toLowerCase();
+                const isPdfMime = file.type === 'application/pdf';
+                const isPdfExt = lowerName.endsWith('.pdf');
+
+                if (!isPdfMime && !isPdfExt) {
+                    return {
+                        valid: false,
+                        title: 'รองรับเฉพาะไฟล์ PDF เท่านั้น',
+                        detail: `ไฟล์ "<strong>${file.name}</strong>" ไม่ใช่ไฟล์นามสกุล .pdf กรุณาเลือกไฟล์ PDF ใหม่อีกครั้งครับ`
+                    };
+                }
+
+                if (file.size > MAX_PDF_BYTES) {
+                    return {
+                        valid: false,
+                        title: 'ขนาดไฟล์ PDF เกินกำหนด (สูงสุด 5 MB)',
+                        detail: `ไฟล์ "<strong>${file.name}</strong>" มีขนาด ${formatFileSize(file.size)} ซึ่งเกินขนาดสูงสุด 5 MB กรุณาลดขนาดไฟล์หรือส่งทางอีเมล <a href="mailto:jjp@jjp2018.com" class="font-bold underline">jjp@jjp2018.com</a> โดยตรงครับ`
+                    };
+                }
+
+                return { valid: true, file };
+            }
+
+            if (pdfInput) {
+                pdfInput.addEventListener('change', () => {
+                    hideFormError();
+                    const file = pdfInput.files && pdfInput.files[0] ? pdfInput.files[0] : null;
+                    if (!file) {
+                        clearSelectedPdf();
+                        return;
+                    }
+
+                    const check = validatePdfFile(file);
+                    if (!check.valid) {
+                        clearSelectedPdf();
+                        showFormError(check.title, check.detail);
+                        return;
+                    }
+
+                    if (pdfFileName && pdfFileSize && pdfFileInfo) {
+                        pdfFileName.textContent = file.name;
+                        pdfFileSize.textContent = `ขนาดไฟล์: ${formatFileSize(file.size)} (พร้อมแนบไปกับอีเมล)`;
+                        pdfFileInfo.classList.remove('hidden');
+                    }
+                });
+            }
+
+            if (clearPdfBtn) {
+                clearPdfBtn.addEventListener('click', () => {
+                    hideFormError();
+                    clearSelectedPdf();
+                });
+            }
 
             if (contactForm && formFeedback && formFeedbackText && formRefCode) {
                 contactForm.addEventListener('submit', async (e) => {
@@ -1454,10 +1598,7 @@
                     const detailEl = document.getElementById('contact-detail');
                     const pdpaEl = document.getElementById('pdpa-consent');
 
-                    if (!nameEl || !companyEl || !phoneEl || !emailEl || !serviceEl || !pdpaEl || !pdpaEl.checked) {
-                        if (formErrorBox) {
-                            formErrorBox.classList.remove('hidden');
-                        }
+                    if (!nameEl || !companyEl || !phoneEl || !emailEl || !serviceEl || !pdpaEl) {
                         return;
                     }
 
@@ -1467,10 +1608,48 @@
                     const email = emailEl.value.trim();
                     const service = serviceEl.value;
                     const detail = detailEl && detailEl.value.trim() ? detailEl.value.trim() : '-';
-                    const randomRef = 'JJP-' + Math.floor(100000 + Math.random() * 900000);
 
-                    if (formErrorBox) {
-                        formErrorBox.classList.add('hidden');
+                    if (!name || !company || !phone || !email) {
+                        showFormError(
+                            'กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน',
+                            'กรุณาระบุชื่อ-นามสกุล ชื่อบริษัท/องค์กร เบอร์โทรศัพท์ และอีเมลติดต่อกลับก่อนกดส่งครับ'
+                        );
+                        return;
+                    }
+
+                    if (!pdpaEl.checked) {
+                        showFormError(
+                            'กรุณายืนยอมนโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA)',
+                            'กรุณาทำเครื่องหมายยินยอมตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ก่อนส่งข้อมูลครับ'
+                        );
+                        return;
+                    }
+
+                    const selectedPdf = pdfInput && pdfInput.files && pdfInput.files[0] ? pdfInput.files[0] : null;
+                    const pdfCheck = validatePdfFile(selectedPdf);
+                    if (!pdfCheck.valid) {
+                        clearSelectedPdf();
+                        showFormError(pdfCheck.title, pdfCheck.detail);
+                        return;
+                    }
+
+                    const randomRef = 'JJP-' + Math.floor(100000 + Math.random() * 900000);
+                    hideFormError();
+
+                    // Prepare pre-filled mailto fallback link
+                    if (mailtoFallbackBtn) {
+                        const mailSubject = encodeURIComponent(`[${service} | ${randomRef}] จาก ${company} (${name})`);
+                        const mailBody = encodeURIComponent(
+                            `รหัสอ้างอิง: ${randomRef}\n` +
+                            `ชื่อผู้ติดต่อ: ${name}\n` +
+                            `บริษัท/องค์กร: ${company}\n` +
+                            `เบอร์โทรศัพท์: ${phone}\n` +
+                            `อีเมลติดต่อกลับ: ${email}\n` +
+                            `บริการที่สนใจ: ${service}\n` +
+                            `ไฟล์แนบ PDF: ${selectedPdf ? selectedPdf.name : 'ไม่มี (กรุณาแนบไฟล์ในอีเมลหากต้องการ)'}\n` +
+                            `รายละเอียดเพิ่มเติม:\n${detail}`
+                        );
+                        mailtoFallbackBtn.href = `mailto:jjp@jjp2018.com?subject=${mailSubject}&body=${mailBody}`;
                     }
 
                     if (submitContactBtn) {
@@ -1478,48 +1657,52 @@
                         submitContactBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> กำลังส่งข้อมูลเข้าอีเมลบริษัท...';
                     }
 
-                    const payload = {
-                        _subject: `[ติดต่อขอใบเสนอราคา ${randomRef}] จาก ${company} (${name})`,
-                        _template: 'table',
-                        _captcha: 'false',
-                        รหัสอ้างอิง: randomRef,
-                        ชื่อผู้ติดต่อ: name,
-                        บริษัท_องค์กร: company,
-                        เบอร์โทรศัพท์: phone,
-                        อีเมลติดต่อกลับ: email,
-                        บริการที่สนใจ: service,
-                        รายละเอียดเพิ่มเติม: detail,
-                        การยินยอม_PDPA: 'ยินยอมให้เก็บรวบรวมและใช้ข้อมูลตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562'
-                    };
+                    const formData = new FormData();
+                    formData.append('_subject', `[${service} | ${randomRef}] จาก ${company} (${name})`);
+                    formData.append('_template', 'table');
+                    formData.append('_captcha', 'false');
+                    formData.append('รหัสอ้างอิง', randomRef);
+                    formData.append('ชื่อผู้ติดต่อ', name);
+                    formData.append('บริษัท_องค์กร', company);
+                    formData.append('เบอร์โทรศัพท์', phone);
+                    formData.append('อีเมลติดต่อกลับ', email);
+                    formData.append('บริการที่สนใจ', service);
+                    formData.append('รายละเอียดเพิ่มเติม', detail);
+                    formData.append('การยินยอม_PDPA', 'ยินยอมให้เก็บรวบรวมและใช้ข้อมูลตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562');
+
+                    if (selectedPdf) {
+                        formData.append('ไฟล์แนบ_PDF', selectedPdf, selectedPdf.name);
+                    }
 
                     try {
                         const response = await fetch('https://formsubmit.co/ajax/jjp@jjp2018.com', {
                             method: 'POST',
                             headers: {
-                                'Content-Type': 'application/json',
                                 'Accept': 'application/json'
                             },
-                            body: JSON.stringify(payload)
+                            body: formData
                         });
 
                         if (!response.ok) {
-                            throw new Error('HTTP request failed');
+                            throw new Error('HTTP error ' + response.status);
                         }
 
                         const result = await response.json();
                         if (result && (result.success === 'true' || result.success === true)) {
+                            const pdfSummary = selectedPdf ? ` (แนบไฟล์ ${selectedPdf.name})` : '';
                             formRefCode.textContent = `รหัสอ้างอิงการติดต่อ: ${randomRef}`;
-                            formFeedbackText.textContent = `เรียนคุณ ${name} (${company}) ระบบได้จัดส่งรายละเอียดเรื่อง "${service}" ไปยังอีเมล jjp@jjp2018.com เรียบร้อยแล้ว เจ้าหน้าที่ฝ่ายบริหารงานลูกค้าและฝ่ายกฎหมายจะติดต่อกลับโดยเร็วที่สุด หรือติดต่อด่วนได้ที่ 02-113-6240 / 089-978-8922`;
+                            formFeedbackText.textContent = `เรียนคุณ ${name} (${company}) ระบบได้จัดส่งรายละเอียดเรื่อง "${service}"${pdfSummary} ไปยังอีเมล jjp@jjp2018.com เรียบร้อยแล้ว เจ้าหน้าที่ฝ่ายที่เกี่ยวข้องจะติดต่อกลับโดยเร็วที่สุด หรือติดต่อด่วนได้ที่ 02-113-6240 / 089-978-8922`;
 
                             contactForm.classList.add('hidden');
                             formFeedback.classList.remove('hidden');
                         } else {
-                            throw new Error('Submission rejected');
+                            throw new Error('Formsubmit returned unsuccessful status');
                         }
                     } catch (error) {
-                        if (formErrorBox) {
-                            formErrorBox.classList.remove('hidden');
-                        }
+                        showFormError(
+                            'ไม่สามารถส่งข้อมูลทางระบบอัตโนมัติได้ในขณะนี้',
+                            `กรุณาลองใหม่อีกครั้ง หรือคลิกปุ่มเปิดอีเมลด้านล่างเพื่อส่งถึง <a href="mailto:jjp@jjp2018.com" class="font-bold underline">jjp@jjp2018.com</a> หรือโทร <a href="tel:021136240" class="font-bold underline">02-113-6240</a> / <a href="tel:0899788922" class="font-bold underline">089-978-8922</a>`
+                        );
                     } finally {
                         if (submitContactBtn) {
                             submitContactBtn.disabled = false;
@@ -1532,9 +1715,8 @@
             if (resetFormBtn && contactForm && formFeedback) {
                 resetFormBtn.addEventListener('click', () => {
                     contactForm.reset();
-                    if (formErrorBox) {
-                        formErrorBox.classList.add('hidden');
-                    }
+                    clearSelectedPdf();
+                    hideFormError();
                     formFeedback.classList.add('hidden');
                     contactForm.classList.remove('hidden');
                 });
@@ -1551,7 +1733,7 @@
                     cookieBanner.classList.add('hidden');
                 }
             } catch (err) {
-                // Ignore storage restrictions in sandboxed environments
+                // Ignore storage restrictions in sandboxed iframes
             }
 
             function dismissCookieBanner(choice) {
